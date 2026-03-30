@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Design Previews — Michael's Auto Body</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: #0A0A0A;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 24px;
+    }
+
+    .top-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #888;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 40px;
+    }
+    .top-badge::before {
+      content: '●';
+      font-size: 8px;
+      color: #555;
+    }
+
+    .hub-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: clamp(36px, 5vw, 56px);
+      text-align: center;
+      color: #fff;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+    }
+    .hub-sub {
+      font-size: 16px;
+      color: #666;
+      text-align: center;
+      margin-bottom: 56px;
+      font-weight: 400;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      max-width: 900px;
+      width: 100%;
+      margin-bottom: 48px;
+    }
+
+    .card {
+      background: #141414;
+      border: 1px solid #222;
+      border-radius: 14px;
+      padding: 32px 28px;
+      text-decoration: none;
+      display: block;
+      transition: border-color 0.25s, transform 0.2s, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .card.a:hover { border-color: #2D9CDB; box-shadow: 0 20px 60px rgba(45,156,219,0.15); }
+    .card.b:hover { border-color: #D92B2B; box-shadow: 0 20px 60px rgba(217,43,43,0.15); }
+    .card.c:hover { border-color: #C9A84C; box-shadow: 0 20px 60px rgba(201,168,76,0.15); }
+
+    .card-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .card-label::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .card.a .card-label { color: #2D9CDB; }
+    .card.a .card-label::before { background: #2D9CDB; }
+    .card.b .card-label { color: #D92B2B; }
+    .card.b .card-label::before { background: #D92B2B; }
+    .card.c .card-label { color: #C9A84C; }
+    .card.c .card-label::before { background: #C9A84C; }
+
+    .card-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 26px;
+      color: #fff;
+      margin-bottom: 10px;
+      letter-spacing: -0.3px;
+    }
+    .card-desc {
+      font-size: 14px;
+      color: #888;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      transition: gap 0.2s;
+    }
+    .card.a .card-link { color: #2D9CDB; }
+    .card.b .card-link { color: #D92B2B; }
+    .card.c .card-link { color: #C9A84C; }
+    .card:hover .card-link { gap: 10px; }
+
+    .footer-note {
+      font-size: 12px;
+      color: #444;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-badge">Sample Designs · Confidential</div>
+
+  <h1 class="hub-title">Michael's Auto Body</h1>
+  <p class="hub-sub">Choose a design direction to explore</p>
+
+  <div class="cards">
+
+    <a href="preview-a-clean.html" class="card a">
+      <div class="card-label">Option A</div>
+      <div class="card-title">Clean & Modern</div>
+      <div class="card-desc">Bright, professional, trust-first. Light backgrounds with sky-blue accents. Built for customers who want clarity and confidence.</div>
+      <div class="card-link">View Design →</div>
+    </a>
+
+    <a href="preview-b-bold.html" class="card b">
+      <div class="card-label">Option B</div>
+      <div class="card-title">Bold & Industrial</div>
+      <div class="card-desc">Dark, powerful, no-nonsense. Charcoal and signal red. Built to project strength, expertise, and a shop that means business.</div>
+      <div class="card-link">View Design →</div>
+    </a>
+
+    <a href="preview-c-premium.html" class="card c">
+      <div class="card-label">Option C</div>
+      <div class="card-title">Premium & Prestigious</div>
+      <div class="card-desc">Dark and sophisticated with champagne gold accents. Elegant serif type. Built for clients who want white-glove, luxury-level service.</div>
+      <div class="card-link">View Design →</div>
+    </a>
+
+  </div>
+
+  <div class="footer-note">Prepared exclusively for Michael's Auto Body · Not for distribution</div>
+
+  <script>
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('dragstart', e => e.preventDefault());
+  </script>
+</body>
+</html>
